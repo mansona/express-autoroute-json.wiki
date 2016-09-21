@@ -5,6 +5,8 @@ This documentation is work in progress. If you are interested in helping out jus
 _needs work_
 
 # Configuration
+[[Authentication]]
+[[Authorisation]]
 [[Pre and Post Middlewars|middleware]]
 
 
