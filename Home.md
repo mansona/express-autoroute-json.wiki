@@ -14,3 +14,5 @@ _needs work_
 [[Authorisation]]
 
 [[Pre and Post Middlewars|middleware]]
+
+[[Query Params and Filtering Results|find-query]]
