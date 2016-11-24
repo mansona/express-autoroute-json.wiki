@@ -13,6 +13,6 @@ _needs work_
 
 [[Authorisation]]
 
-[[Pre and Post Middlewars|middleware]]
+[[Pre and Post Middlewares|middleware]]
 
 [[Query Params and Filtering Results|find-query]]
