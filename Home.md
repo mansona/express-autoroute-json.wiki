@@ -16,3 +16,5 @@ _needs work_
 [[Pre and Post Middlewares|middleware]]
 
 [[Query Params and Filtering Results|find-query]]
+
+[[Processing results before Serialization|find-process]]
