@@ -6,8 +6,10 @@ The final step before serialisation in the [[Data Flow]] is `process`, which all
 module.exports.autoroute = autorouteJson({
   model: Project,
   find: {
-    process: function(results) {
+    process: function(results, req) {
        // do your magic here
+       // results will be the array of mongoose objects that would have been passed to the serializer
+       // req is the express request so you have access to the query params etc. 
 
        // return a promise that resolves to the processed results
     }
