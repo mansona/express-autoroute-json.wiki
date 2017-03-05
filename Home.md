@@ -18,3 +18,5 @@ _needs work_
 [[Query Params and Filtering Results|find-query]]
 
 [[Processing results before Serialization|find-process]]
+
+[[Translating ID on findOne requests - useful for creating a "me" route|Translate-ID]]
