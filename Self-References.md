@@ -23,7 +23,7 @@ In your system you have a User object/model (powered by Authmaker) that has a re
 
 You will notice that the twitterUser relationship is **exactly the same** as the user ID. In this case you can create an endpoint for twitterUsers (using [Express Autoroute](https://github.com/stonecircle/express-autoroute) directly if you want) which goes through the following steps: 
 
-* gets the user's ID from the url parameter e.g. https://yourawesomeapp/v1/twitterUsers/58d1393d2f89e476dfbe88cf
+* gets the user's ID from the url parameter e.g. https://yourawesomeapp.com/v1/twitterUsers/58d1393d2f89e476dfbe88cf
 * queries the database for the user object
 * gets the user's twitter id and credentials (External Identity if you are using Authmaker)
 * queries twitter for info on the user with [Twitter's API](https://dev.twitter.com/rest/public)
