@@ -20,3 +20,5 @@ _needs work_
 [[Processing results before Serialization|find-process]]
 
 [[Translating ID on findOne requests - useful for creating a "me" route|Translate-ID]]
+
+[["Self References" - Nice way to create relationship objects that depend on the id of the parent object|Self-References]]
