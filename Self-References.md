@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 A "self-reference" is a nice way to have a lazy loaded relationship for a resource that is identified by the parent object's ID. The best way to explain the preceding sentence is with an example. 
 
 In your system you have a User object/model (powered by Authmaker) that has a relationship to a "Twitter info" object/model that has info like avatar, description and latest tweets. In your backend you don't want to save the twitter info in your database, so instead you want it to be a **dynamic** route that always gets the latest info based on the user's ID. Here is an example JSON:API response the shows this working: 
