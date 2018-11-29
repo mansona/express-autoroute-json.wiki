@@ -1,27 +1,40 @@
-The default find block automatically implements "Find All" and "Find by Id" endpoints but out of the box it doesn't support query params or filtering the results.
+The default `find` block automatically implements `find()` (all) and `findOne()` (by `id`) endpoints. However, it doesn't support querystring parameters for pagination or filtering out of the box.
 
-To allow for filtering you need to provide a query function to the find block. The query receives the express request object as the only parameter and needs to return an object that follows the [mongo query syntax](http://mongoosejs.com/docs/queries.html)
+To implement this functionality, you need to provide a `query` function to the `find` block. The function receives the express request object `req` as the only argument. It should return a [mongo query object](http://mongoosejs.com/docs/queries.html).
 
-```
+## Filtering
+
+The JSON:API documentation specifies:
+
+> The `filter` query parameter is reserved for filtering data. Servers and clients __SHOULD__ use this key for filtering operations.
+
+One quick way to implement static filters would be:
+
+```javascript
 module.exports.autoroute = autorouteJson({
-  model: models.account,
+  model: models.animals,
 
   find: {
     query: function(req) {
-      if (req.query.projectId) {
-        return {
-          project: req.query.projectId,
-        }
+      if (req.query.filter) {
+        return req.query.filter
       }
     }
   }
 });
 ```
 
-In most cases the query function will be translating the query parameters (req.query) into a mongo query document. In this example, if you provide a projectId on the query parameters we will return accounts who's project is set as the provided projectId
+Querystring:
 
-Here is a slightly larger example: 
 ```
+filter[category] = humans
+```
+
+In this example, any attribute in the `filter` querystring argument will be filtered by its value.
+
+Here is a customized example:
+
+```javascript
 module.exports.autoroute = autorouteJson({
   model: models.account,
 
@@ -39,3 +52,5 @@ module.exports.autoroute = autorouteJson({
   }
 });
 ```
+
+Please note that for JSON:API compliance, you should always use `filter`.
